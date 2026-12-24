@@ -169,6 +169,7 @@ ENABLE_SUPPORT_DETECTION = \
     (os.environ.get('GSSAPI_SUPPORT_DETECT', 'true').lower() == 'true')
 
 wrap_iov_symbol_name = 'gss_wrap_iov'
+localname_attr_symbol_name = 'GSS_C_ATTR_LOCAL_LOGIN_USER'
 if ENABLE_SUPPORT_DETECTION:
     import ctypes.util
 
@@ -220,6 +221,11 @@ if ENABLE_SUPPORT_DETECTION:
 
     if hasattr(GSSAPI_LIB, '__ApplePrivate_gss_wrap_iov'):
         wrap_iov_symbol_name = '__ApplePrivate_gss_wrap_iov'
+
+    # Heimdal / macOS GSS.framework define GSS_C_ATTR_LOCAL_LOGIN_USER as a
+    # macro expanding to (&__gss_c_attr_local_login_user).
+    if hasattr(GSSAPI_LIB, '__gss_c_attr_local_login_user'):
+        localname_attr_symbol_name = '__gss_c_attr_local_login_user'
 
 
 def make_extension(name_fmt, module, **kwargs):
@@ -377,6 +383,12 @@ setup(
         extension_file('password_add', 'gss_add_cred_with_password'),
 
         extension_file('krb5', 'gss_krb5_ccache_name'),
+
+        extension_file('localname', 'gss_localname'),
+        extension_file('localname_attr', localname_attr_symbol_name),
+        extension_file('authorize_localname', 'gss_authorize_localname'),
+        extension_file('userok', 'gss_userok'),
+        extension_file('pname_to_uid', 'gss_pname_to_uid'),
     ]),
     options=setup_options,
     keywords=['gssapi', 'security'],

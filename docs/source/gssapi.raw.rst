@@ -176,6 +176,29 @@ Kerberos Specific Extensions
     :members:
     :undoc-members:
 
+Local Name Extensions
+~~~~~~~~~~~~~~~~~~~~~
+
+.. autoapimodule:: gssapi.raw.ext_localname
+    :members:
+    :undoc-members:
+
+.. autoapimodule:: gssapi.raw.ext_localname_attr
+    :members:
+    :undoc-members:
+
+.. autoapimodule:: gssapi.raw.ext_authorize_localname
+    :members:
+    :undoc-members:
+
+.. autoapimodule:: gssapi.raw.ext_userok
+    :members:
+    :undoc-members:
+
+.. autoapimodule:: gssapi.raw.ext_pname_to_uid
+    :members:
+    :undoc-members:
+
 Other Extensions
 ~~~~~~~~~~~~~~~~
 
